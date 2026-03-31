@@ -1,0 +1,34 @@
+name: CI Básico
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout do código
+      uses: actions/checkout@v3
+
+    - name: Configurar bash
+      run: echo "CI/CD iniciado no GitHub Actions!"
+
+    - name: Rodar testes simples
+      run: |
+        echo "Testando README.md"
+        if [ -f README.md ]; then
+          echo "README.md existe ✅"
+        else
+          echo "README.md não encontrado ❌"
+          exit 1
+        fi
+
+    - name: Rodar script de backup
+      run: |
+        if [ -f backup.sh ]; then
+          bash backup.sh || echo "Script backup não rodou no CI (ok para teste)"
+        fi
