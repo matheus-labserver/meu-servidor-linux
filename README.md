@@ -10,3 +10,4 @@ Servidor Linux configurado do zero!
 - MySQL instalado
 - Ansible configurado
 - Zabbix monitorando
+- Fail2ban protegendo o servidor
